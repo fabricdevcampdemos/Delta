@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Product Sales Time Intelligence"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "469be6b4-3dcc-4a03-add5-4518c43b2bd4"
+  }
+}

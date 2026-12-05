@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DeploymentPlan",
+    "displayName": "deploy_to_test"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e4f55dfa-e43b-af96-4920-2a5e4682919c"
+  }
+}

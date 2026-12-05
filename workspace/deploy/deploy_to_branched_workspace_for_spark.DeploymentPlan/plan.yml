@@ -1,0 +1,62 @@
+$schema: https://developer.microsoft.com/json-schemas/fabric/item/deploymentPlan/definition/plan/1.0.0/schema.json
+version: 1.0.0
+groups:
+  - name: environment_settings_Variables
+    logicalId: 7781b526-9f74-416a-b78d-f1bf530f4680
+    options:
+      - ActiveValueSetName: Default value set
+  - name: sales_bronze_Lakehouse
+    logicalId: e8913f61-08dd-40ec-a998-9291162c920e
+    dependsOn:
+      - groupName: environment_settings_Variables
+  - name: sales_silver_Lakehouse
+    logicalId: a42456e3-235f-4732-aad2-5757acb3cfbc
+    postActions:
+      - name: create_silver_lakehouse_tables_SynapseNotebook
+        job:
+          type: Execute
+          logicalId: 00000000-0000-0000-0000-000000001001
+    dependsOn:
+      - groupName: sales_bronze_Lakehouse
+  - name: sales_Warehouse
+    logicalId: 99a36edc-cc09-44bb-a157-f24cf57007f5
+    postActions:
+      - name: update_warehouse_variables_SynapseNotebook
+        job:
+          type: Execute
+          logicalId: 00000000-0000-0000-0000-000000002005
+      - name: refresh_sql_endpoint_metadata_SynapseNotebook
+        job:
+          type: Execute
+          logicalId: 00000000-0000-0000-0000-000000002006
+        dependsOn:
+          - actionName: update_warehouse_variables_SynapseNotebook
+      - name: create_gold_warehouse_tables_Pipeline
+        job:
+          type: Execute
+          logicalId: f6add56c-f961-461c-af0a-78694b3d7d44
+        dependsOn:
+          - actionName: refresh_sql_endpoint_metadata_SynapseNotebook
+    dependsOn:
+      - groupName: sales_silver_Lakehouse
+  - name: Product Sales Model_dataset
+    logicalId: 2301baf1-4fcb-451b-8ef0-a5e324bd7ba9
+    postActions:
+      - name: connect_model_to_warehouse_SynapseNotebook
+        job:
+          type: Execute
+          logicalId: 00000000-0000-0000-0000-000000002009
+    dependsOn:
+      - groupName: sales_Warehouse
+  - name: Product Sales Summary_report
+    logicalId: 4926b04d-79d7-48ff-b73e-73cbe14f6bfa
+    dependsOn:
+      - groupName: Product Sales Model_dataset
+  - name: Product Sales Time Intelligence_report
+    logicalId: 469be6b4-3dcc-4a03-add5-4518c43b2bd4
+    dependsOn:
+      - groupName: Product Sales Model_dataset
+  - name: Product Sales Top 10 Cities_report
+    logicalId: d66204d1-0458-4a0d-9aac-026d5424c3d2
+    dependsOn:
+      - groupName: Product Sales Model_dataset
